@@ -93,7 +93,10 @@ function check_numbers(){
     const values = Array.from(input_fields).map(function(input){
         return input.value
     })
-    if(values.includes('')){
+    const is_valid = values.every(function(value){
+        return /^[0-9]$/.test(value)
+    })
+    if(!is_valid){
         clear_inputs()
         return
     }
