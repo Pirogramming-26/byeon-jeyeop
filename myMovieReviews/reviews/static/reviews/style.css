@@ -1,0 +1,59 @@
+body {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 0 20px;
+  font-family: sans-serif;
+  line-height: 1.6;
+}
+
+header {
+  margin-bottom: 40px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #ccc;
+  text-align: center;
+}
+
+header a {
+  color: black;
+  font-size: 24px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: #2f5fa8;
+}
+
+select,
+button {
+  padding: 8px;
+  font-size: 15px;
+}
+
+button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  background-color: #2f5fa8;
+  cursor: pointer;
+}
+
+.review-list li {
+  padding: 14px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.review-list a {
+  font-size: 18px;
+}
+
+.review-list p {
+  margin: 4px 0 0;
+  color: #666;
+}

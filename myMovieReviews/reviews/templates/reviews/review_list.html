@@ -1,0 +1,31 @@
+{% extends 'reviews/base.html' %}
+
+{% block content %}
+  <h1>리뷰 목록</h1>
+
+  <form action="{% url 'reviews:list' %}" method="get">
+    <select name="genre">
+      <option value="">전체 장르</option>
+      {% for value, name in genres %}
+        <option value="{{ value }}" {% if genre == value %}selected{% endif %}>{{ name }}</option>
+      {% endfor %}
+    </select>
+    <select name="sort">
+      <option value="title">제목순</option>
+      <option value="rating" {% if sort == 'rating' %}selected{% endif %}>별점순</option>
+      <option value="running_time" {% if sort == 'running_time' %}selected{% endif %}>러닝타임순</option>
+    </select>
+    <button type="submit">보기</button>
+  </form>
+
+  <ul class="review-list">
+    {% for review in reviews %}
+      <li>
+        <a href="{% url 'reviews:detail' review.pk %}">{{ review.title }}</a>
+        <p>{{ review.release_year }} / {{ review.get_genre_display }} / ★ {{ review.rating }}</p>
+      </li>
+    {% empty %}
+      <li>아직 리뷰가 없어요.</li>
+    {% endfor %}
+  </ul>
+{% endblock %}
