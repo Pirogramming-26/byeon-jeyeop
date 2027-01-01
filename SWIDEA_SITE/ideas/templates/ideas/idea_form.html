@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>아이디어 {% if idea %}수정{% else %}등록{% endif %}</h1>
+<p>개발툴이 목록에 없으면 <a href="{% url 'devtools:create' %}">개발툴을 먼저 등록</a>해주세요.</p>
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">저장</button>
+</form>
+{% endblock %}

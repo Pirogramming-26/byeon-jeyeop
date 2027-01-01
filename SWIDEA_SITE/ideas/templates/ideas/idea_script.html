@@ -1,0 +1,48 @@
+<script>
+  const isLoggedIn = {% if user.is_authenticated %}true{% else %}false{% endif %};
+  const loginUrl = "{% url 'accounts:login' %}?next=" + encodeURIComponent(location.pathname + location.search);
+
+  // POST 요청을 보내고 결과(JSON)를 돌려준다
+  async function sendPost(url, data) {
+    // fetch는 로그인 페이지로 화면을 옮겨주지 않으므로 직접 이동시킨다
+    if (!isLoggedIn) {
+      location.href = loginUrl;
+      return null;
+    }
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: { 'X-CSRFToken': '{{ csrf_token }}' },
+      body: new URLSearchParams(data),
+    });
+    // 그 사이 로그아웃되었다면 로그인 페이지로 리다이렉트된다
+    if (response.redirected) {
+      location.href = loginUrl;
+      return null;
+    }
+    if (!response.ok) {
+      alert('요청을 처리하지 못했습니다. 새로고침 후 다시 시도해주세요.');
+      return null;
+    }
+    return response.json();
+  }
+
+  // 찜하기
+  document.querySelectorAll('.star-btn').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const result = await sendPost(button.dataset.url, {});
+      if (result) {
+        button.textContent = result.is_starred ? '★' : '☆';
+      }
+    });
+  });
+
+  // 관심도 +/-
+  document.querySelectorAll('.interest-btn').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const result = await sendPost(button.dataset.url, { action: button.dataset.action });
+      if (result) {
+        button.parentElement.querySelector('.interest').textContent = result.interest;
+      }
+    });
+  });
+</script>
