@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{{ idea.title }}</h1>
+<button type="button" class="star-btn" data-url="{% url 'ideas:star' idea.pk %}">{% if is_starred %}★{% else %}☆{% endif %}</button>
+<br>
+<img src="{{ idea.image.url }}" alt="{{ idea.title }}" width="400">
+<p>관심도: {{ idea.interest }}</p>
+<p>
+  개발툴:
+  {% if idea.devtool %}
+    <a href="{% url 'devtools:detail' idea.devtool.pk %}">{{ idea.devtool.name }}</a>
+  {% else %}
+    삭제된 개발툴
+  {% endif %}
+</p>
+<p>등록일: {{ idea.created_at|date:'Y-m-d H:i' }}</p>
+<p>내용:</p>
+{{ idea.content|linebreaks }}
+
+<form action="{% url 'ideas:delete' idea.pk %}" method="post">
+  {% csrf_token %}
+  <button type="submit">삭제</button>
+</form>
+<a href="{% url 'ideas:update' idea.pk %}">수정</a>
+<a href="{% url 'ideas:list' %}">목록</a>
+
+{% include 'ideas/idea_script.html' %}
+{% endblock %}

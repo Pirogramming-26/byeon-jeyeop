@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>개발툴 {% if devtool %}수정{% else %}등록{% endif %}</h1>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">저장</button>
+</form>
+{% endblock %}

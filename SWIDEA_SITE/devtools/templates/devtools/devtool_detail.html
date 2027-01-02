@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{{ devtool.name }}</h1>
+<p>종류: {{ devtool.kind }}</p>
+<p>설명:</p>
+{{ devtool.content|linebreaks }}
+
+<h2>이 개발툴을 사용하는 아이디어</h2>
+<ul>
+  {% for idea in devtool.ideas.all %}
+    <li><a href="{% url 'ideas:detail' idea.pk %}">{{ idea.title }}</a></li>
+  {% empty %}
+    <li>아직 없습니다.</li>
+  {% endfor %}
+</ul>
+
+<form action="{% url 'devtools:delete' devtool.pk %}" method="post">
+  {% csrf_token %}
+  <button type="submit">삭제</button>
+</form>
+<a href="{% url 'devtools:update' devtool.pk %}">수정</a>
+<a href="{% url 'devtools:list' %}">목록</a>
+{% endblock %}

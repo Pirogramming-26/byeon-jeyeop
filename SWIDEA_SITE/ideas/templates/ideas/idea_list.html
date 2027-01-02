@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>아이디어 목록</h1>
+
+<form method="get">
+  <select name="sort" onchange="this.form.submit()">
+    <option value="latest" {% if sort == 'latest' %}selected{% endif %}>최신순</option>
+    <option value="oldest" {% if sort == 'oldest' %}selected{% endif %}>등록순</option>
+    <option value="name" {% if sort == 'name' %}selected{% endif %}>이름순</option>
+    <option value="star" {% if sort == 'star' %}selected{% endif %}>찜하기순</option>
+  </select>
+</form>
+
+{% for idea in ideas %}
+  <div>
+    <button type="button" class="star-btn" data-url="{% url 'ideas:star' idea.pk %}">{% if idea.pk in starred_ids %}★{% else %}☆{% endif %}</button>
+    <br>
+    <img src="{{ idea.image.url }}" alt="{{ idea.title }}" width="200">
+    <h2><a href="{% url 'ideas:detail' idea.pk %}">{{ idea.title }}</a></h2>
+    <p>
+      관심도
+      <button type="button" class="interest-btn" data-url="{% url 'ideas:interest' idea.pk %}" data-action="down">-</button>
+      <span class="interest">{{ idea.interest }}</span>
+      <button type="button" class="interest-btn" data-url="{% url 'ideas:interest' idea.pk %}" data-action="up">+</button>
+    </p>
+  </div>
+  <hr>
+{% empty %}
+  <p>등록된 아이디어가 없습니다.</p>
+{% endfor %}
+
+{% include 'ideas/idea_script.html' %}
+{% endblock %}
